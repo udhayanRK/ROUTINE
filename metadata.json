@@ -1,0 +1,6 @@
+{
+  "name": "My Routine",
+  "description": "A colorful, fun, mobile-friendly all-in-one daily routine tracker with workouts, Pomodoro study timer, habits, progress charts, and an AI Coach.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

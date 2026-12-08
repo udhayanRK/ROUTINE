@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-black: #0A0A0A;
+  --surface-black: #161616;
+  --surface-elevated: #1E1E1E;
+  --border-subtle: #2A2A2A;
+  --grenadine: #E94B6A;
+  --grenadine-light: #FF8FA8;
+  --grenadine-deep: #B0264A;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B5B5B5;
+  --pink-glow: 0 0 24px -4px rgba(233, 75, 106, 0.32);
+  color-scheme: dark;
+}
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-black);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grenadine Pink & Black Design Primitives */
+.card-surface {
+  background-color: var(--surface-black);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-surface:hover,
+.card-surface:focus-within {
+  border-color: rgba(233, 75, 106, 0.48);
+  box-shadow: var(--pink-glow);
+}
+
+.inset-surface {
+  background-color: var(--bg-black);
+  border: 1px solid var(--border-subtle);
+}
+
+.hero-grenadine {
+  background: linear-gradient(135deg, var(--grenadine) 0%, var(--grenadine-deep) 100%);
+  border: 1px solid rgba(255, 143, 168, 0.32);
+  box-shadow: 0 14px 36px -12px rgba(233, 75, 106, 0.45);
+}
+
+.btn-grenadine {
+  background: linear-gradient(135deg, var(--grenadine) 0%, var(--grenadine-deep) 100%);
+  color: var(--text-primary);
+  box-shadow: 0 8px 22px -6px rgba(233, 75, 106, 0.45);
+  transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-grenadine:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 10px 26px -6px rgba(255, 143, 168, 0.55);
+}
+
+.btn-grenadine:active {
+  background: var(--grenadine-deep);
+  transform: scale(0.98);
+}
+
+.progress-grenadine {
+  background: linear-gradient(90deg, var(--grenadine-light) 0%, var(--grenadine) 55%, var(--grenadine-deep) 100%);
+}
+
+.input-grenadine {
+  background-color: var(--bg-black);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input-grenadine::placeholder {
+  color: #777777;
+}
+
+.input-grenadine:focus {
+  outline: none;
+  border-color: var(--grenadine);
+  box-shadow: 0 0 0 2px rgba(233, 75, 106, 0.28);
+}
+
+.today-row-glow {
+  background-color: rgba(233, 75, 106, 0.14);
+  box-shadow: inset 0 0 22px rgba(233, 75, 106, 0.24);
+}
+
+/* Safe area bottom padding for mobile devices */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Custom subtle scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes floatZzz {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 6px) scale(0.8);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, -22px) scale(1.15);
+  }
+}
+
+@keyframes buddyBreathe {
+  0%, 100% {
+    transform: scale(1) translateY(0px);
+  }
+  50% {
+    transform: scale(1.03, 0.97) translateY(2px);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-zzz-1 {
+  animation: floatZzz 3.2s ease-in-out infinite;
+}
+.animate-zzz-2 {
+  animation: floatZzz 3.2s ease-in-out 1.05s infinite;
+}
+.animate-zzz-3 {
+  animation: floatZzz 3.2s ease-in-out 2.1s infinite;
+}
+.animate-buddy-breathe {
+  transform-origin: center;
+  animation: buddyBreathe 4.4s ease-in-out infinite;
+}
+.animate-star-twinkle {
+  transform-origin: center;
+  animation: starTwinkle 2.4s ease-in-out infinite;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0a0a0a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-sheet {
+    position: static !important;
+    inset: auto !important;
+    box-shadow: none !important;
+    border: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0a0a0a !important;
+    padding: 0 !important;
+  }
+}
